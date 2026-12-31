@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack - Personal Finance Dashboard</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Icons used across the app (each one is reused with <use href="#i-name">) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-income" viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></symbol>
+    <symbol id="i-expense" viewBox="0 0 24 24"><path d="M12 17V4M6 10l6-6 6 6M4 21h16"/></symbol>
+    <symbol id="i-budget" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-savings" viewBox="0 0 24 24"><path d="M4 12a7 6 0 0 1 12-4l4-1-1 4 2 2v3h-3l-2 3v2h-3v-2H9v2H6v-3a7 7 0 0 1-2-6zM15 11h.01"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14.5h.01"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
+    <symbol id="i-asset" viewBox="0 0 24 24"><path d="M3 9l4-5h10l4 5-9 11zM3 9h18"/></symbol>
+    <symbol id="i-debt" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+    <symbol id="i-health" viewBox="0 0 24 24"><path d="M12 21C5 16 3 12 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.500C21 12 19 16 12 21z"/></symbol>
+    <symbol id="i-sim" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M16 4v4M10 10v4M18 16v4"/></symbol>
+  </svg>
+
+  <!-- Left sidebar navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-icon"><svg class="icon"><use href="#i-wallet"/></svg></span>
+      <span>FinTrack</span>
+    </div>
+    <nav>
+      <a href="#dashboard" data-page="dashboard"><svg class="icon"><use href="#i-home"/></svg>Dashboard</a>
+      <a href="#income" data-page="income"><svg class="icon"><use href="#i-income"/></svg>Income</a>
+      <a href="#expenses" data-page="expenses"><svg class="icon"><use href="#i-expense"/></svg>Expenses</a>
+      <a href="#budget" data-page="budget"><svg class="icon"><use href="#i-budget"/></svg>Budget</a>
+      <a href="#savings" data-page="savings"><svg class="icon"><use href="#i-savings"/></svg>Savings</a>
+      <a href="#accounts" data-page="accounts"><svg class="icon"><use href="#i-transfer"/></svg>Accounts &amp; Transfers</a>
+      <a href="#assets" data-page="assets"><svg class="icon"><use href="#i-asset"/></svg>Assets</a>
+      <a href="#liabilities" data-page="liabilities"><svg class="icon"><use href="#i-debt"/></svg>Liabilities</a>
+      <a href="#networth" data-page="networth"><svg class="icon"><use href="#i-trend"/></svg>Net Worth</a>
+      <a href="#debtcalc" data-page="debtcalc"><svg class="icon"><use href="#i-calc"/></svg>Debt Calculator</a>
+      <a href="#health" data-page="health"><svg class="icon"><use href="#i-health"/></svg>Health Score</a>
+      <a href="#simulator" data-page="simulator"><svg class="icon"><use href="#i-sim"/></svg>Simulator</a>
+      <a href="#transactions" data-page="transactions"><svg class="icon"><use href="#i-list"/></svg>Transactions</a>
+      <a href="#reports" data-page="reports"><svg class="icon"><use href="#i-chart"/></svg>Reports</a>
+      <a href="#profile" data-page="profile"><svg class="icon"><use href="#i-user"/></svg>Profile &amp; Settings</a>
+    </nav>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="topbar-right">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch dark or light mode"><svg class="icon"><use href="#i-moon"/></svg></button>
+        <a href="#profile" data-page="profile" class="avatar" id="avatar" aria-label="Open profile">U</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===== DASHBOARD ===== -->
+      <section class="page" id="page-dashboard">
+        <div class="hero">
+          <div>
+            <h2 id="welcome">Welcome!</h2>
+            <p id="todayText"></p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-light" data-quick="income">+ Add income</button>
+            <button type="button" class="btn btn-light" data-quick="expense">+ Add expense</button>
+            <button type="button" class="btn btn-light" data-quick="transfer">⇄ Transfer</button>
+          </div>
+        </div>
+
+        <div id="dashAlert"></div>
+
+        <div class="cards">
+          <article class="card stat">
+            <span class="stat-icon purple"><svg class="icon"><use href="#i-wallet"/></svg></span>
+            <div><p>Total Balance</p><h3 id="totalBalance"></h3><small>All accounts, after savings</small></div>
+          </article>
+          <article class="card stat">
+            <span class="stat-icon green"><svg class="icon"><use href="#i-income"/></svg></span>
+            <div><p>Total Income</p><h3 id="totalIncome"></h3><small>All time</small></div>
+          </article>
+          <article class="card stat">
+            <span class="stat-icon red"><svg class="icon"><use href="#i-expense"/></svg></span>
+            <div><p>Total Expenses</p><h3 id="totalExpense"></h3><small>All time</small></div>
+          </article>
+          <article class="card stat">
+            <span class="stat-icon blue"><svg class="icon"><use href="#i-savings"/></svg></span>
+            <div><p>Total Savings</p><h3 id="totalSavings"></h3><small>Set aside in goals</small></div>
+          </article>
+        </div>
+
+        <div class="cards three">
+          <article class="card"><p class="muted">Net worth</p><h3 id="dashNetWorth"></h3><a href="#networth" data-page="networth" class="link">View trend</a></article>
+          <article class="card"><p class="muted">Assets / Liabilities</p><h3 id="dashAssets"></h3><small id="dashDebts"></small></article>
+          <article class="card"><p class="muted">Financial health score</p><h3 id="dashScore"></h3><a href="#health" data-page="health" class="link">See details</a></article>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Monthly overview</h3>
+            <label class="inline">Month <select id="dashMonth" class="month-select"></select></label>
+          </div>
+          <div class="mini-stats" id="monthStats"></div>
+          <div class="chart-box" id="dashChart" aria-label="Income and expenses for the last six months" role="img"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent transactions</h3>
+            <a href="#transactions" data-page="transactions" class="link">View all</a>
+          </div>
+          <div id="recentTable"></div>
+        </div>
+      </section>
+
+      <!-- ===== INCOME ===== -->
+      <section class="page" id="page-income">
+        <div class="card">
+          <h3>Add new income</h3>
+          <form id="incomeForm" class="form-grid" novalidate>
+            <label>Income source<input name="title" maxlength="40" placeholder="e.g. Salary" list="sources"></label>
+            <datalist id="sources"><option value="Salary"><option value="Freelance"><option value="Business"><option value="Investments"><option value="Gift"></datalist>
+            <label>Amount<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+            <label>Date<input name="date" type="date"></label>
+            <label>Description<input name="note" maxlength="80" placeholder="Optional"></label>
+            <label>Account<select name="account" class="account-select"></select></label>
+            <p class="error full" role="alert"></p>
+            <button type="submit" class="btn btn-primary full">Add income</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Income history</h3><strong id="incomeSum"></strong></div>
+          <div id="incomeTable"></div>
+        </div>
+      </section>
+
+      <!-- ===== EXPENSES ===== -->
+      <section class="page" id="page-expenses">
+        <div class="card">
+          <h3>Add daily expense</h3>
+          <form id="expenseForm" class="form-grid" novalidate>
+            <label>Expense name<input name="title" maxlength="40" placeholder="e.g. Groceries"></label>
+            <label>Amount<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+            <label>Date<input name="date" type="date"></label>
+            <label>Category<select name="category" class="category-select"></select></label>
+            <label>Account<select name="account" class="account-select"></select></label>
+            <p class="error full" role="alert"></p>
+            <button type="submit" class="btn btn-primary full">Add expense</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Expense history</h3><strong id="expenseSum"></strong></div>
+          <div id="expenseTable"></div>
+        </div>
+      </section>
+
+      <!-- ===== BUDGET ===== -->
+      <section class="page" id="page-budget">
+        <div class="card">
+          <h3>Set monthly budget</h3>
+          <form id="budgetForm" class="form-grid" novalidate>
+            <label>Month<select id="budgetMonth" class="month-select"></select></label>
+            <label>Budget amount<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+            <p class="error full" role="alert"></p>
+            <button type="submit" class="btn btn-primary">Save budget</button>
+            <button type="button" class="btn btn-ghost" id="removeBudget">Remove budget</button>
+          </form>
+        </div>
+        <div id="budgetAlert"></div>
+        <div class="cards three">
+          <article class="card"><p>Total budget</p><h3 id="budgetTotal"></h3></article>
+          <article class="card"><p>Amount spent</p><h3 id="budgetSpent"></h3></article>
+          <article class="card"><p>Remaining</p><h3 id="budgetLeft"></h3></article>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Budget used</h3><strong id="budgetPercent"></strong></div>
+          <div class="progress big"><span id="budgetBar"></span></div>
+          <h3 class="sub">Spending by category</h3>
+          <div id="categoryBars"></div>
+        </div>
+      </section>
+
+      <!-- ===== SAVINGS ===== -->
+      <section class="page" id="page-savings">
+        <div class="card">
+          <h3>Create a savings goal</h3>
+          <form id="goalForm" class="form-grid" novalidate>
+            <label>Goal name<input name="name" maxlength="40" placeholder="e.g. New laptop"></label>
+            <label>Target amount<input name="target" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+            <label>Target date (optional)<input name="targetDate" type="date"></label>
+            <label>Desired monthly contribution (optional)<input name="monthly" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label>
+            <p class="error full" role="alert"></p>
+            <button type="submit" class="btn btn-primary full">Create goal</button>
+          </form>
+        </div>
+        <div class="goal-grid" id="goalList"></div>
+      </section>
+
+      <section class="page" id="page-accounts">
+        <div class="goal-grid" id="accountList"></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Transfer money</h3>
+            <form id="transferForm" class="form-grid" novalidate>
+              <label>From account<select name="from" class="account-select"></select></label>
+              <label>To account<select name="to" class="account-select" data-second></select></label>
+              <label>Amount<input name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label>
+              <label>Date<input name="date" type="date" data-past></label>
+              <label class="full">Description<input name="note" maxlength="80" placeholder="Optional"></label>
+              <p class="error full" role="alert"></p>
+              <button type="submit" class="btn btn-primary full">Transfer</button>
+            </form>
+            <p class="muted note">Transfers move money between your accounts. They are not income or expenses.</p>
+          </div>
+          <div class="card">
+            <h3>Add an account</h3>
+            <form id="accountForm" class="form-grid one" novalidate>
+              <label>Account name<input name="name" maxlength="30" placeholder="e.g. Bank, Cash, UPI wallet"></label>
+              <label>Opening balance<input name="opening" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label>
+              <p class="error full" role="alert"></p>
+              <button type="submit" class="btn btn-primary">Add account</button>
+            </form>
+          </div>
+        </div>
+        <div class="card"><h3>Transfer history</h3><div id="transferTable"></div></div>
+      </section>
+
+      <section class="page" id="page-assets">
+        <div class="card">
+          <h3>Add an asset</h3>
+          <form id="assetForm" class="form-grid" novalidate>
+            <label>Asset name<input name="name" maxlength="40" placeholder="e.g. Fixed deposit"></label>
+            <label>Category<select name="category" id="assetCategory"></select></label>
+            <label>Current value<input name="value" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label>
+            <label>Purchase date<input name="date" type="date" data-past></label>
+            <p class="error full" role="alert"></p>
+            <button type="submit" class="btn btn-primary full">Add asset</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Your assets</h3><strong id="assetSum"></strong></div>
+          <div id="assetTable"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-liabilities">
+        <div class="card">
+          <h3>Add a liability</h3>
+          <form id="liabilityForm" class="form-grid" novalidate>
+            <label>Loan name<input name="name" maxlength="40" placeholder="e.g. Car loan"></label>
+            <label>Outstanding amount<input name="outstanding" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label>
+            <label>Interest rate (% per year)<input name="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 9.5" ></label>
+            <label>Monthly EMI<input name="emi" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label>
+            <label>Due date (next payment)<input name="due" type="date"></label>
+            <p class="error full" role="alert"></p>
+            <button type="submit" class="btn btn-primary full">Add liability</button>
+          </form>
+        </div>
+        <div class="cards three">
+          <article class="card"><p class="muted">Total liabilities</p><h3 id="debtTotal"></h3></article>
+          <article class="card"><p class="muted">Total monthly EMI</p><h3 id="debtEmi"></h3></article>
+          <article class="card"><p class="muted">Average interest rate</p><h3 id="debtRate"></h3></article>
+        </div>
+        <div class="card"><h3>Outstanding debts</h3><div id="liabilityTable"></div></div>
+      </section>
+
+      <section class="page" id="page-networth">
+        <div class="cards three">
+          <article class="card"><p class="muted">Current net worth</p><h3 id="nwNow"></h3><small>Assets − Liabilities</small></article>
+          <article class="card"><p class="muted">Change since last month</p><h3 id="nwMonth"></h3></article>
+          <article class="card"><p class="muted">Change over the chart period</p><h3 id="nwYear"></h3></article>
+        </div>
+        <div class="card">
+          <h3>12-month net-worth trend</h3>
+          <div class="chart-box" id="nwChart" role="img" aria-label="Net worth over the last 12 months"></div>
+          <p class="muted">Net worth uses only what is listed under Assets and Liabilities. Add bank and cash balances as assets to include them. A snapshot is saved for each month you use the app; months you skip repeat the last saved value.</p>
+        </div>
+        <div class="card"><h3>Changes over time</h3><div id="nwTable"></div></div>
+      </section>
+
+      <section class="page" id="page-debtcalc">
+        <div class="card">
+          <h3>Debt payoff calculator</h3>
+          <form id="debtForm" class="form-grid" novalidate>
+            <label class="full">Fill from a liability (optional)<select id="calcLiability"></select></label>
+            <label>Loan amount<input name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label>
+            <label>Interest rate (% per year)<input name="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 10" ></label>
+            <label>Term in months<input name="months" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 60" ></label>
+            <label>Current EMI (leave blank to calculate from term)<input name="emi" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label>
+            <label>Extra payment every month<input name="extra" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" ></label>
+            <label>First payment date<input name="start" type="date"></label>
+            <p class="error full" role="alert"></p>
+            <button type="submit" class="btn btn-primary full">Calculate</button>
+          </form>
+        </div>
+        <div id="calcResult"></div>
+      </section>
+
+      <section class="page" id="page-health">
+        <div class="card">
+          <div class="card-head"><h3>Financial health score</h3><strong id="healthScore" class="score"></strong></div>
+          <div class="progress big"><span id="healthBar"></span></div>
+          <p class="muted note" id="healthBasis"></p>
+        </div>
+        <div class="goal-grid" id="healthIndicators"></div>
+        <div class="card"><h3>Suggestions to improve</h3><ul class="tips" id="healthTips"></ul></div>
+        <div class="card"><h3>How the score is calculated</h3><div id="healthMethod"></div></div>
+      </section>
+
+      <section class="page" id="page-simulator">
+        <div class="card">
+          <h3>What if…?</h3>
+          <form id="simForm" class="form-grid" novalidate>
+            <label>Extra savings every month<input name="save" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" ></label>
+            <label>Reduce monthly expenses by<input name="cut" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" ></label>
+            <label>One-time extra income<input name="once" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" ></label>
+            <p class="error full" role="alert"></p>
+            <div class="filters full">
+              <button type="submit" class="btn btn-primary">Run simulation</button>
+              <button type="button" class="btn btn-ghost" id="simReset">Reset</button>
+            </div>
+          </form>
+          <p class="muted note" id="simBasis"></p>
+        </div>
+        <div class="cards three" id="simCards"></div>
+        <div class="two-col">
+          <div class="card"><h3>Projected savings</h3><div class="chart-box" id="simSavingsChart" role="img" aria-label="Projected savings"></div></div>
+          <div class="card"><h3>Projected net worth</h3><div class="chart-box" id="simWorthChart" role="img" aria-label="Projected net worth"></div></div>
+        </div>
+        <div class="card"><h3>Current path compared with simulation</h3><div id="simTable"></div></div>
+      </section>
+
+      <!-- ===== TRANSACTIONS ===== -->
+      <section class="page" id="page-transactions">
+        <div class="card">
+          <div class="filters">
+            <input type="search" id="search" placeholder="Search description or category" aria-label="Search">
+            <select id="filterType" aria-label="Filter by type">
+              <option value="">All types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select id="filterCategory" aria-label="Filter by category"></select>
+            <select id="filterMonth" aria-label="Filter by month"></select>
+            <button type="button" class="btn btn-ghost" id="clearFilters">Clear filters</button>
+            <button type="button" class="btn btn-ghost" id="exportBtn">Export CSV</button>
+          </div>
+          <p class="muted" id="resultCount"></p>
+          <div id="allTable"></div>
+        </div>
+      </section>
+
+      <!-- ===== REPORTS ===== -->
+      <section class="page" id="page-reports">
+        <div class="card report-controls">
+          <h3>Advanced reports</h3>
+          <div class="filters">
+            <select id="reportType" aria-label="Report type">
+              <option value="monthly">Monthly financial report</option>
+              <option value="yearly">Yearly financial report</option>
+              <option value="cashflow">Income vs expense analysis</option>
+              <option value="balance">Assets vs liabilities</option>
+              <option value="networth">Net-worth report</option>
+              <option value="savings">Savings progress</option>
+              <option value="debt">Debt repayment</option>
+            </select>
+            <select id="reportMonth" class="month-select" aria-label="Report month"></select>
+            <select id="reportYear" aria-label="Report year"></select>
+            <button type="button" class="btn btn-primary" id="printBtn">Print Report</button>
+          </div>
+        </div>
+        <div class="card" id="reportSheet"></div>
+        <div class="card">
+          <h3>Monthly income and expenses (last 6 months)</h3>
+          <div class="chart-box" id="barChart" aria-label="Monthly income and expense bar chart" role="img"></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><h3>Expense categories</h3><select id="pieMonth" aria-label="Period"></select></div>
+            <div class="chart-box" id="pieChart" aria-label="Expense category pie chart" role="img"></div>
+            <div id="pieSummary"></div>
+          </div>
+          <div class="card">
+            <h3>Savings report</h3>
+            <div class="chart-box" id="savingsChart" aria-label="Saved and remaining amount per goal" role="img"></div>
+            <div id="savingsReport"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PROFILE & SETTINGS ===== -->
+      <section class="page" id="page-profile">
+        <div class="two-col">
+          <div class="card profile-card">
+            <div class="avatar large" id="avatarLarge">U</div>
+            <h3 id="profileName"></h3>
+            <p class="muted" id="profileEmail"></p>
+            <p class="muted" id="profileStats"></p>
+          </div>
+          <div class="card">
+            <h3>Edit profile</h3>
+            <form id="profileForm" class="form-grid one" novalidate>
+              <label>Name<input name="name" maxlength="40"></label>
+              <label>Email<input name="email" type="email" maxlength="60"></label>
+              <p class="error" role="alert"></p>
+              <button type="submit" class="btn btn-primary">Save changes</button>
+            </form>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Appearance and currency</h3>
+          <div class="filters">
+            <button type="button" class="btn btn-ghost" id="themeToggle">Switch theme</button>
+            <label class="inline">Currency symbol
+              <select id="currency">
+                <option value="INR">₹ Rupee</option>
+                <option value="USD">$ Dollar</option>
+                <option value="EUR">€ Euro</option>
+                <option value="GBP">£ Pound</option>
+              </select>
+            </label>
+          </div>
+          <p class="muted">Changing the currency changes the symbol only. Amounts are not converted.</p>
+        </div>
+        <div class="card">
+          <h3>Your data</h3>
+          <p class="muted">Everything is saved in this browser only (LocalStorage).</p>
+          <div class="filters">
+            <button type="button" class="btn btn-primary" id="jsonExportBtn">Export JSON backup</button>
+            <button type="button" class="btn btn-ghost" id="jsonImportBtn">Import JSON backup</button>
+            <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+          </div>
+          <p class="status" id="importStatus" role="status"></p>
+          <div class="filters">
+            <button type="button" class="btn btn-ghost" id="sampleBtn">Restore sample data</button>
+            <button type="button" class="btn btn-danger" id="clearBtn">Clear all data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Popup used for editing and confirming -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <form id="modalForm" class="form-grid one" novalidate></form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
