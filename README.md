@@ -6,7 +6,8 @@
 
 \<p align="center">   Track Income | Manage Expenses | Set Budgets | Monitor Savings \</p>
 
-\<p align="center">   \<a href="[https://6b35d0c8e05564e109978b60--personal-finance-js.netlify.app/](https://6b35d0c8e05564e109978b60--personal-finance-js.netlify.app/)">Netlify Live Demo\</a> |   \<a href="[https://personal-finance-c2ldou9pg-preethika4221-6019.vercel.app](https://personal-finance-c2ldou9pg-preethika4221-6019.vercel.app)">Vercel Live Demo\</a> \</p>
+\<p align="center">   \<a href="[https://6b35d0c8e05564e109978b60--personal-finance-js.netlify.app/](https://6b35d0c8e05564e109978b60--personal-finance-js.netlify.app/)">Netlify Live Demo\</a> | 
+\<a href="[https://personal-finance-c2ldou9pg-preethika4221-6019.vercel.app](https://personal-finance-c2ldou9pg-preethika4221-6019.vercel.app)">Vercel Live Demo\</a> \</p>
 
 ---
 
